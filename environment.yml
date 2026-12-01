@@ -1,0 +1,13 @@
+# Conda environment (required by the assignment).
+#   conda env create -f environment.yml
+#   conda activate jssp
+# Only general-purpose libraries - no optimisation / heuristic packages.
+name: jssp
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy>=1.26
+  - matplotlib>=3.8
+  - pyyaml>=6.0
+  - pytest>=8.0

@@ -1,0 +1,7 @@
+# Part 1: constructive heuristics on ALL 81 supplied benchmark instances.
+# Deterministic -> one run each.  Used for: quality vs. size, runtime scaling.
+name: heuristics_all
+instances: all
+algorithms:
+  - {label: FIFO, solver: fifo}
+  - {label: SPT,  solver: spt}

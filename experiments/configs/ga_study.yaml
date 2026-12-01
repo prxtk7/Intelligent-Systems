@@ -1,0 +1,18 @@
+# Part 5 study: one-factor-at-a-time variation of the GA around the baseline
+# (pop 50, tournament k=3, POX, insert mutation, pc 0.9, pm 0.3, elite 2, FIFO/SPT seeding)
+# on the medium instance.  10 seeded runs per configuration, 50 000 evaluations each.
+name: ga_study
+instances: [ft10]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+algorithms:
+  - {label: baseline,      solver: ga, params: {max_evals: 50000}}
+  - {label: PPX,           solver: ga, params: {crossover: ppx, max_evals: 50000}}
+  - {label: swap-mut,      solver: ga, params: {mutation: swap, max_evals: 50000}}
+  - {label: roulette,      solver: ga, params: {selection: roulette, max_evals: 50000}}
+  - {label: tournament-k5, solver: ga, params: {tournament_k: 5, max_evals: 50000}}
+  - {label: pop20,         solver: ga, params: {pop_size: 20, max_evals: 50000}}
+  - {label: pop100,        solver: ga, params: {pop_size: 100, max_evals: 50000}}
+  - {label: no-elitism,    solver: ga, params: {elite_size: 0, max_evals: 50000}}
+  - {label: pm0.05,        solver: ga, params: {p_mutation: 0.05, max_evals: 50000}}
+  - {label: pm0.8,         solver: ga, params: {p_mutation: 0.8, max_evals: 50000}}
+  - {label: no-seeding,    solver: ga, params: {seed_heuristics: false, max_evals: 50000}}

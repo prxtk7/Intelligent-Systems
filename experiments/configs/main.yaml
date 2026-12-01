@@ -1,0 +1,30 @@
+# Main benchmark: every algorithm on a small, medium and large instance.
+#   ft06  6 jobs x  6 machines =  36 operations  (small,  optimum 55 known from lecture)
+#   ft10 10 jobs x 10 machines = 100 operations  (medium)
+#   abz7 20 jobs x 15 machines = 300 operations  (large)
+# Stochastic algorithms: 10 runs with the fixed seeds below.
+# LS, SA and GA get the SAME budget of 50 000 objective evaluations (fair comparison);
+# LS may stop earlier (no improvement for 5 000 evaluations = local optimum reached).
+name: main
+instances: [ft06, ft10, abz7]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+algorithms:
+  - {label: FIFO, solver: fifo}
+  - {label: SPT,  solver: spt}
+  - label: CSP
+    solver: csp
+    params: {mode: optimize, branching: gt, ordering: min_slack, propagation: full,
+             initial_ub: none, time_limit_s: 60}
+  - label: LS
+    solver: ls
+    params: {initial: spt, neighborhood: insert, strategy: first, acceptance: strict,
+             max_evals: 50000, max_no_improve: 5000}
+  - label: SA
+    solver: sa
+    params: {initial: spt, neighborhood: insert, t0: auto, t0_accept: 0.5, alpha: 0.95,
+             steps_per_temp: 500, max_evals: 50000}
+  - label: GA
+    solver: ga
+    params: {pop_size: 50, selection: tournament, tournament_k: 3, crossover: pox,
+             p_crossover: 0.9, mutation: insert, p_mutation: 0.3, elite_size: 2,
+             seed_heuristics: true, max_evals: 50000}

@@ -1,0 +1,100 @@
+{
+  "config": {
+    "name": "csp_study",
+    "instances": [
+      "ft06",
+      "la01",
+      "ft10"
+    ],
+    "algorithms": [
+      {
+        "label": "min_slack/full",
+        "solver": "csp",
+        "params": {
+          "ordering": "min_slack",
+          "propagation": "full",
+          "time_limit_s": 30
+        }
+      },
+      {
+        "label": "spt/full",
+        "solver": "csp",
+        "params": {
+          "ordering": "spt",
+          "propagation": "full",
+          "time_limit_s": 30
+        }
+      },
+      {
+        "label": "mwkr/full",
+        "solver": "csp",
+        "params": {
+          "ordering": "mwkr",
+          "propagation": "full",
+          "time_limit_s": 30
+        }
+      },
+      {
+        "label": "fifo/full",
+        "solver": "csp",
+        "params": {
+          "ordering": "fifo",
+          "propagation": "full",
+          "time_limit_s": 30
+        }
+      },
+      {
+        "label": "min_slack/forward",
+        "solver": "csp",
+        "params": {
+          "ordering": "min_slack",
+          "propagation": "forward",
+          "time_limit_s": 30
+        }
+      },
+      {
+        "label": "min_slack/none",
+        "solver": "csp",
+        "params": {
+          "ordering": "min_slack",
+          "propagation": "none",
+          "time_limit_s": 30
+        }
+      },
+      {
+        "label": "all-branching",
+        "solver": "csp",
+        "params": {
+          "branching": "all",
+          "time_limit_s": 30
+        }
+      },
+      {
+        "label": "warm-start-spt",
+        "solver": "csp",
+        "params": {
+          "initial_ub": "spt",
+          "time_limit_s": 30
+        }
+      },
+      {
+        "label": "first-solution",
+        "solver": "csp",
+        "params": {
+          "mode": "first",
+          "time_limit_s": 30
+        }
+      }
+    ]
+  },
+  "quick": false,
+  "started": "2026-11-27T14:04:52",
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "finished": "2026-11-27T14:11:05",
+  "total_runtime_s": 372.8,
+  "n_runs": 27,
+  "n_infeasible": 0
+}

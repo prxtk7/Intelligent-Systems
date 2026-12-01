@@ -1,0 +1,14 @@
+# Part 2 study: effect of value ordering, propagation and formulation on the CSP solver.
+# Deterministic -> one run per configuration.  30 s time limit each.
+name: csp_study
+instances: [ft06, la01, ft10]
+algorithms:
+  - {label: min_slack/full,    solver: csp, params: {ordering: min_slack, propagation: full,    time_limit_s: 30}}
+  - {label: spt/full,          solver: csp, params: {ordering: spt,       propagation: full,    time_limit_s: 30}}
+  - {label: mwkr/full,         solver: csp, params: {ordering: mwkr,      propagation: full,    time_limit_s: 30}}
+  - {label: fifo/full,         solver: csp, params: {ordering: fifo,      propagation: full,    time_limit_s: 30}}
+  - {label: min_slack/forward, solver: csp, params: {ordering: min_slack, propagation: forward, time_limit_s: 30}}
+  - {label: min_slack/none,    solver: csp, params: {ordering: min_slack, propagation: none,    time_limit_s: 30}}
+  - {label: all-branching,     solver: csp, params: {branching: all,                            time_limit_s: 30}}
+  - {label: warm-start-spt,    solver: csp, params: {initial_ub: spt,                           time_limit_s: 30}}
+  - {label: first-solution,    solver: csp, params: {mode: first,                               time_limit_s: 30}}

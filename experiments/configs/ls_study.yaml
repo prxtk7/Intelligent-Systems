@@ -1,0 +1,16 @@
+# Part 3 study: neighbourhood, acceptance rule and start solution for hill climbing
+# on the medium instance.  10 seeded runs per configuration, 50 000 evaluations max.
+name: ls_study
+instances: [ft10]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+algorithms:
+  - {label: adj/strict/spt,    solver: ls, params: {neighborhood: adjacent_swap, acceptance: strict, initial: spt,  max_evals: 50000, max_no_improve: 5000}}
+  - {label: swap/strict/spt,   solver: ls, params: {neighborhood: swap,          acceptance: strict, initial: spt,  max_evals: 50000, max_no_improve: 5000}}
+  - {label: insert/strict/spt, solver: ls, params: {neighborhood: insert,        acceptance: strict, initial: spt,  max_evals: 50000, max_no_improve: 5000}}
+  - {label: adj/equal/spt,     solver: ls, params: {neighborhood: adjacent_swap, acceptance: equal,  initial: spt,  max_evals: 50000, max_no_improve: 5000}}
+  - {label: swap/equal/spt,    solver: ls, params: {neighborhood: swap,          acceptance: equal,  initial: spt,  max_evals: 50000, max_no_improve: 5000}}
+  - {label: insert/equal/spt,  solver: ls, params: {neighborhood: insert,        acceptance: equal,  initial: spt,  max_evals: 50000, max_no_improve: 5000}}
+  - {label: insert/strict/fifo,   solver: ls, params: {neighborhood: insert, acceptance: strict, initial: fifo,   max_evals: 50000, max_no_improve: 5000}}
+  - {label: insert/strict/random, solver: ls, params: {neighborhood: insert, acceptance: strict, initial: random, max_evals: 50000, max_no_improve: 5000}}
+  - {label: insert/equal/fifo,    solver: ls, params: {neighborhood: insert, acceptance: equal,  initial: fifo,   max_evals: 50000, max_no_improve: 5000}}
+  - {label: adj/best/spt,      solver: ls, params: {neighborhood: adjacent_swap, strategy: best, acceptance: strict, initial: spt, max_evals: 50000}}

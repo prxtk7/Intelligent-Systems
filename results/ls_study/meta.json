@@ -1,0 +1,142 @@
+{
+  "config": {
+    "name": "ls_study",
+    "instances": [
+      "ft10"
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "algorithms": [
+      {
+        "label": "adj/strict/spt",
+        "solver": "ls",
+        "params": {
+          "neighborhood": "adjacent_swap",
+          "acceptance": "strict",
+          "initial": "spt",
+          "max_evals": 50000,
+          "max_no_improve": 5000
+        }
+      },
+      {
+        "label": "swap/strict/spt",
+        "solver": "ls",
+        "params": {
+          "neighborhood": "swap",
+          "acceptance": "strict",
+          "initial": "spt",
+          "max_evals": 50000,
+          "max_no_improve": 5000
+        }
+      },
+      {
+        "label": "insert/strict/spt",
+        "solver": "ls",
+        "params": {
+          "neighborhood": "insert",
+          "acceptance": "strict",
+          "initial": "spt",
+          "max_evals": 50000,
+          "max_no_improve": 5000
+        }
+      },
+      {
+        "label": "adj/equal/spt",
+        "solver": "ls",
+        "params": {
+          "neighborhood": "adjacent_swap",
+          "acceptance": "equal",
+          "initial": "spt",
+          "max_evals": 50000,
+          "max_no_improve": 5000
+        }
+      },
+      {
+        "label": "swap/equal/spt",
+        "solver": "ls",
+        "params": {
+          "neighborhood": "swap",
+          "acceptance": "equal",
+          "initial": "spt",
+          "max_evals": 50000,
+          "max_no_improve": 5000
+        }
+      },
+      {
+        "label": "insert/equal/spt",
+        "solver": "ls",
+        "params": {
+          "neighborhood": "insert",
+          "acceptance": "equal",
+          "initial": "spt",
+          "max_evals": 50000,
+          "max_no_improve": 5000
+        }
+      },
+      {
+        "label": "insert/strict/fifo",
+        "solver": "ls",
+        "params": {
+          "neighborhood": "insert",
+          "acceptance": "strict",
+          "initial": "fifo",
+          "max_evals": 50000,
+          "max_no_improve": 5000
+        }
+      },
+      {
+        "label": "insert/strict/random",
+        "solver": "ls",
+        "params": {
+          "neighborhood": "insert",
+          "acceptance": "strict",
+          "initial": "random",
+          "max_evals": 50000,
+          "max_no_improve": 5000
+        }
+      },
+      {
+        "label": "insert/equal/fifo",
+        "solver": "ls",
+        "params": {
+          "neighborhood": "insert",
+          "acceptance": "equal",
+          "initial": "fifo",
+          "max_evals": 50000,
+          "max_no_improve": 5000
+        }
+      },
+      {
+        "label": "adj/best/spt",
+        "solver": "ls",
+        "params": {
+          "neighborhood": "adjacent_swap",
+          "strategy": "best",
+          "acceptance": "strict",
+          "initial": "spt",
+          "max_evals": 50000
+        }
+      }
+    ]
+  },
+  "quick": false,
+  "started": "2026-11-27T14:11:05",
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "finished": "2026-11-27T14:12:07",
+  "total_runtime_s": 61.4,
+  "n_runs": 100,
+  "n_infeasible": 0
+}
