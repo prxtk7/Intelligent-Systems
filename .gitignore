@@ -18,6 +18,7 @@ presentation/
 .idea/
 .DS_Store
 Thumbs.db
+CLAUDE.md
 
 # Course materials (not part of the project repository)
 Assignment.pdf
