@@ -1,4 +1,4 @@
-# Job Shop Scheduling - Intelligent Systems assignment (Uni Oldenburg, WiSe 2026/27)
+# Job Shop Scheduling - Intelligent Systems assignment (University of Oldenburg, Winter Semester 2026/27)
 
 A Python implementation and benchmark study of six methods for the Job Shop
 Scheduling Problem (JSSP): two dispatching rules (FIFO, SPT), an exact
